@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lexintel-backend"
+version = "0.1.0"
+description = "LexIntel AI — Evidence-grounded legal research and document intelligence platform"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic[email]>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "sqlalchemy[asyncio]>=2.0.32,<2.1",
+    "asyncpg>=0.29.0",
+    "psycopg[binary]>=3.2.0",
+    "alembic>=1.13.2",
+    "pgvector>=0.3.2",
+    "redis>=5.0.8",
+    "celery>=5.4.0",
+    "neo4j>=5.23.0",
+    "boto3>=1.35.0",
+    "pymupdf>=1.24.9,<1.26",
+    "pypdf>=5.0.0",
+    "pytesseract>=0.3.13",
+    "Pillow>=10.4.0",
+    "argon2-cffi>=23.1.0",
+    "PyJWT>=2.9.0",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27.2",
+    "rapidfuzz>=3.9.6",
+    "langgraph>=0.2.20",
+    "structlog>=24.4.0",
+    "opentelemetry-api>=1.27.0",
+    "opentelemetry-sdk>=1.27.0",
+    "opentelemetry-instrumentation-fastapi>=0.48b0",
+    "langfuse>=2.45.0",
+    "uuid6>=2024.7.10",
+]
+
+[project.optional-dependencies]
+ml = [
+    "sentence-transformers>=3.0.1",
+    "torch>=2.4.0",
+]
+dev = [
+    "pytest>=8.3.2",
+    "pytest-asyncio>=0.24.0",
+    "aiosqlite>=0.20.0",
+    "ruff>=0.6.2",
+    "mypy>=1.11.2",
+    "import-linter>=2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true

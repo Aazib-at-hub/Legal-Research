@@ -1,0 +1,62 @@
+from app.core.db import Base
+from app.models.documents import (
+    DocumentChunk,
+    DocumentVersion,
+    IngestionJob,
+    LegalDocument,
+    LegalSource,
+)
+from app.models.identity import RefreshToken, User, Workspace, WorkspaceMember
+from app.models.legal import (
+    Case,
+    CaseCitation,
+    CaseJudge,
+    CaseProvision,
+    CaseTreatment,
+    LegalEntity,
+    Provision,
+    Statute,
+)
+from app.models.research import (
+    AgentRun,
+    AuditLog,
+    CitationVerification,
+    EvidenceItem,
+    GeneratedReport,
+    GraphOutbox,
+    ResearchProject,
+    ResearchQuery,
+    ResearchRun,
+    SavedItem,
+)
+
+__all__ = [
+    "Base",
+    "User",
+    "Workspace",
+    "WorkspaceMember",
+    "RefreshToken",
+    "LegalSource",
+    "LegalDocument",
+    "DocumentVersion",
+    "DocumentChunk",
+    "IngestionJob",
+    "LegalEntity",
+    "Case",
+    "CaseJudge",
+    "Statute",
+    "Provision",
+    "CaseProvision",
+    "CaseCitation",
+    "CaseTreatment",
+    "ResearchProject",
+    "SavedItem",
+    "ResearchQuery",
+    "ResearchRun",
+    "AgentRun",
+    "EvidenceItem",
+    "GeneratedReport",
+    "CitationVerification",
+    "GraphOutbox",
+    "AuditLog",
+]
